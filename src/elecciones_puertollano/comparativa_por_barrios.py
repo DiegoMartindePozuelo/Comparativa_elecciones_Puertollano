@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
@@ -19,10 +20,8 @@ if __package__:
         _read_election,
     )
 else:
-    import sys
-
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from comparativa_mesas import (
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from elecciones_puertollano.comparativa_mesas import (
         COMMON_PARTIES,
         ELECTIONS,
         MesaResult,
