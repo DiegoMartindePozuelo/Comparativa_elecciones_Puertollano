@@ -44,7 +44,7 @@ PLACE_ALIASES = {
 
 PLACE_DETAILS = {
     "GONZALO BERCEO": ("Colegio Público Gonzalo de Berceo", "Calle San José, 1"),
-    "JIMENEZ AVENDANO": ("C.P. D. Jiménez Avendaño – Antiguo P. Manjón", "Calle Cañas, 17"),
+    "JIMENEZ AVENDANO": ("C.P. D. Jiménez Avendaño – Antiguo P. Manjón", "Calle Cañerías, 14"),
     "JUAN RAMON JIMENEZ": ("Colegio Público Juan Ramón Jiménez", "Calle Paraguay, 2"),
     "MIREIA BELMONTE": ("C.P. Mireia Belmonte – Antiguo Menéndez Pelayo", "Calle Palomar, 2"),
     "LAS MERCEDES": ("Centro Social Polivalente Las Mercedes", "Calle Pelayo, 5"),
