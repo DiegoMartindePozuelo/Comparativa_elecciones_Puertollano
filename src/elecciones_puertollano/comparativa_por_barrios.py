@@ -62,115 +62,163 @@ class BarrioResult:
 BARRIADAS = (
     BarrioCatalogEntry(
         "Fraternidad",
-        (),
-        (),
-        (),
-        "Sin mesa/colegio verificable en las fuentes facilitadas",
-        "",
-        "",
-        "Plano municipal",
-    ),
-    BarrioCatalogEntry(
-        "Ciudad Jardín",
-        (9,),
-        ("I.E.S. Leonardo Da Vinci",),
-        ("02-008-U",),
-        "Correspondencia territorial y mesa verificadas",
-        "Aprox. 100 votantes",
-        "Inclinación mayoritaria hacia PP",
-        "Plano municipal y Fase 0",
-    ),
-    BarrioCatalogEntry(
-        "Las Mercedes",
-        (),
-        (),
-        (),
-        "Sin mesa/colegio verificable en las fuentes facilitadas",
-        "",
-        "",
+        (9, 14, 15, 16),
+        (
+            "I.E.S. Leonardo Da Vinci",
+            "C.P. Ángel Andrade",
+            "C.P. Vicente Aleixandre",
+            "C.P. Miguel de Unamuno",
+        ),
+        (
+            "02-008-U", "02-009-A", "02-009-B",
+            "03-009-A", "03-009-B", "03-009-C",
+            "03-012-A", "03-012-B",
+            "03-013-A", "03-013-B", "03-014-A", "03-014-B",
+        ),
+        "12 mesas asignadas; colegio 9 en el borde con El Carmen",
+        "02-008-U incluye Ciudad Jardín, aprox. 100 votantes no aislables",
+        "No se aisla por barrio; 02-008-U queda en el agregado de Fraternidad",
         "Plano municipal",
     ),
     BarrioCatalogEntry(
         "El Carmen",
-        (),
-        (),
-        (),
-        "Sin mesa/colegio verificable en las fuentes facilitadas",
+        (8,),
+        ("Colegio Público Cervantes",),
+        ("02-004-A", "02-004-B", "02-004-C"),
+        "3 mesas asignadas",
         "",
         "",
         "Plano municipal",
     ),
     BarrioCatalogEntry(
         "Centro Sur",
-        (),
-        (),
-        (),
-        "Sin mesa/colegio verificable en las fuentes facilitadas",
+        (1, 2, 6, 7, 13),
+        (
+            "Colegio Público Gonzalo de Berceo",
+            "C.P. D. Jiménez Avendaño – Antiguo P. Manjón",
+            "Colegio Público Tierno Galván",
+            "I.E.S. Virgen de Gracia – Antigua Escuela de Maestría",
+            "C.P. Giner de los Ríos",
+        ),
+        (
+            "01-001-A", "01-001-B", "04-001-U",
+            "01-002-A", "01-002-B", "01-002-C", "01-004-U",
+            "02-001-A", "02-001-B", "02-001-C", "02-002-A", "02-002-B",
+            "02-010-A", "02-010-B",
+            "02-003-A", "02-003-B", "03-007-U",
+            "03-006-A", "03-006-B", "03-008-A", "03-008-B",
+        ),
+        "21 mesas asignadas",
         "",
         "",
         "Plano municipal",
     ),
     BarrioCatalogEntry(
-        "Cañamares",
-        (4,),
-        ("C.P. Mireia Belmonte – Antiguo Menéndez Pelayo",),
-        ("01-003-U",),
-        "Asociación territorial parcial: proximidad al colegio 4 y mesa 01-003-U",
+        "Santa Ana",
+        (10, 11),
+        (
+            "Colegio Público Ramón y Cajal",
+            "Colegio San Juan Bosco – Salesianos",
+        ),
+        (
+            "03-001-A", "03-001-B", "03-002-A", "03-002-B", "03-002-C",
+            "03-003-A", "03-003-B", "03-004-A", "03-004-B",
+        ),
+        "9 mesas asignadas",
         "",
         "",
-        "Plano municipal y Fase 0",
+        "Plano municipal",
     ),
     BarrioCatalogEntry(
-        "Santa Ana",
-        (),
-        (),
-        (),
-        "Sin mesa/colegio verificable en las fuentes facilitadas",
+        "Las Mercedes",
+        (5, 21),
+        (
+            "Centro Social Polivalente Las Mercedes",
+            "Colegio Público Doctor Limón",
+        ),
+        ("01-007-U", "05-001-U"),
+        "2 mesas asignadas; colegio 5 con confianza baja en el límite con Centro Sur",
         "",
         "",
         "Plano municipal",
     ),
     BarrioCatalogEntry(
         "Libertad",
-        (),
-        (),
-        (),
-        "Sin mesa/colegio verificable en las fuentes facilitadas",
+        (3, 17, 18),
+        (
+            "Colegio Público Juan Ramón Jiménez",
+            "Colegio Santa Bárbara",
+            "Colegio Público Calderón de la Barca",
+        ),
+        (
+            "04-004-A", "04-004-B",
+            "04-003-U", "04-005-A", "04-005-B", "04-006-A", "04-006-B",
+            "04-007-A", "04-007-B", "04-011-A", "04-011-B",
+        ),
+        "11 mesas asignadas",
+        "01-003-U se asigna a Cañamares y no a Libertad",
+        "",
+        "Plano municipal",
+    ),
+    BarrioCatalogEntry(
+        "Cañamares",
+        (3, 4),
+        (
+            "Colegio Público Juan Ramón Jiménez",
+            "C.P. Mireia Belmonte – Antiguo Menéndez Pelayo",
+        ),
+        ("01-003-U", "01-005-A", "01-005-B"),
+        "3 mesas; confianza baja en ambas asignaciones",
+        "01-003-U anotada junto a Cañamares; colegio 4 marcado como posible",
+        "",
+        "Plano municipal",
+    ),
+    BarrioCatalogEntry(
+        "Constitución",
+        (19,),
+        ("Anexo C.P. Calderón de la Barca",),
+        ("04-008-U", "04-009-U"),
+        "2 mesas asignadas",
         "",
         "",
         "Plano municipal",
     ),
     BarrioCatalogEntry(
         "El Poblado",
-        (),
-        (),
-        (),
-        "Sin mesa/colegio verificable en las fuentes facilitadas",
-        "",
-        "",
-        "Plano municipal",
-    ),
-    BarrioCatalogEntry(
-        "Constitución",
-        (),
-        (),
-        (),
-        "Sin mesa/colegio verificable en las fuentes facilitadas",
-        "",
-        "",
+        (12, 20),
+        (
+            "Colegio Inmaculada – Repsol",
+            "I.E.S. Galileo Galilei",
+        ),
+        ("03-005-A", "03-005-B", "04-010-U"),
+        "3 mesas asignadas",
+        "04-010-U incluye El Villar, aprox. 100 vecinos no aislables",
+        "No se aisla por barrio; 04-010-U queda en el agregado de El Poblado",
         "Plano municipal",
     ),
     BarrioCatalogEntry(
         "El Villar",
         (20,),
         ("I.E.S. Galileo Galilei",),
-        ("04-010-U",),
-        "Pedanía vinculada a una mesa compartida; resultado agregado, no exclusivo",
-        "133 habitantes empadronados; aprox. 100 vecinos con derecho a voto",
-        "Estimación de inclinación mayoritaria hacia PSOE: aprox. 75 %",
+        (),
+        "Sin mesa propia; referencia territorial dentro de 04-010-U",
+        "133 habitantes empadronados; aprox. 100 vecinos",
+        "Inclinación aproximada hacia PSOE: 75 %",
         "Plano municipal, Fase 0 e INE/TodoPueblos citado",
     ),
+    BarrioCatalogEntry(
+        "Ciudad Jardín",
+        (9,),
+        ("I.E.S. Leonardo Da Vinci",),
+        (),
+        "Sin mesa propia; referencia territorial dentro de 02-008-U",
+        "Aprox. 100 votantes",
+        "Inclinación mayoritaria hacia PP",
+        "Plano municipal y Fase 0",
+    ),
 )
+
+PRIMARY_BARRIADAS = BARRIADAS[:-2]
 
 
 def _mesa_code(result: MesaResult) -> str:
@@ -211,7 +259,7 @@ def _summary_rows(
 ) -> list[list[object]]:
     rows: list[list[object]] = []
     for spec in ELECTIONS:
-        for entry in BARRIADAS:
+        for entry in PRIMARY_BARRIADAS:
             result = records[spec.key][entry.name]
             rows.append(
                 [
@@ -242,7 +290,7 @@ def _party_rows(
 ) -> list[list[object]]:
     rows: list[list[object]] = []
     for spec in ELECTIONS:
-        for entry in BARRIADAS:
+        for entry in PRIMARY_BARRIADAS:
             result = records[spec.key][entry.name]
             if not result.mesa_count:
                 continue
@@ -304,7 +352,7 @@ def _general_change_rows(
         )
 
     rows: list[list[object]] = []
-    for entry in BARRIADAS:
+    for entry in PRIMARY_BARRIADAS:
         first = earlier[entry.name]
         second = later[entry.name]
         participation_2023 = _ratio(first.registered_voters, first.census)
@@ -346,6 +394,43 @@ def _general_change_rows(
             )
         rows.append(row)
     return headers, rows
+
+
+def _validate_barriada_coverage(
+    mesa_results: dict[str, list[MesaResult]],
+) -> None:
+    assigned: dict[str, str] = {}
+    duplicates: dict[str, list[str]] = {}
+    for entry in PRIMARY_BARRIADAS:
+        for code in entry.mesa_codes:
+            if code in assigned:
+                duplicates.setdefault(code, [assigned[code]]).append(entry.name)
+            else:
+                assigned[code] = entry.name
+
+    if duplicates:
+        details = ", ".join(
+            f"{code} -> {' / '.join(names)}"
+            for code, names in sorted(duplicates.items())
+        )
+        raise ValueError(f"Mesas asignadas a más de una barriada: {details}.")
+    if len(assigned) != 66:
+        raise ValueError(
+            f"El catálogo asigna {len(assigned)} mesas; se esperaban 66."
+        )
+
+    for spec in ELECTIONS:
+        source_codes = {
+            _mesa_code(result)
+            for result in mesa_results[spec.key]
+        }
+        missing = sorted(set(assigned) - source_codes)
+        extra = sorted(source_codes - set(assigned))
+        if missing or extra:
+            raise ValueError(
+                f"Las mesas del catálogo no coinciden con «{spec.label}». "
+                f"Faltan: {missing}; adicionales: {extra}."
+            )
 
 
 def _mesa_detail_rows(
@@ -395,6 +480,7 @@ def generate_report(data_dir: Path, output_path: Path) -> Path:
         spec.key: _read_election(data_dir, spec)
         for spec in ELECTIONS
     }
+    _validate_barriada_coverage(mesa_results)
     records = {
         key: _aggregate_barrios(results)
         for key, results in mesa_results.items()
@@ -541,14 +627,14 @@ def generate_report(data_dir: Path, output_path: Path) -> Path:
                 "No se atribuyen votos individuales a un barrio.",
             ],
             [
-                "Correspondencias verificadas",
-                "Ciudad Jardín usa 02-008-U; Cañamares usa 01-003-U; "
-                "El Villar usa 04-010-U.",
+                "Cobertura completa",
+                "Las nueve barriadas principales contienen las 66 mesas. "
+                "Cada mesa aparece una sola vez.",
             ],
             [
-                "Datos sin verificar",
-                "Las demás barriadas del plano no reciben mesas asignadas "
-                "porque las fuentes facilitadas no las desagregan.",
+                "Referencias sin mesa propia",
+                "Ciudad Jardín se incluye dentro de 02-008-U en Fraternidad "
+                "y El Villar dentro de 04-010-U en El Poblado.",
             ],
             [
                 "Estimaciones",

@@ -50,9 +50,10 @@ opciones `--datos` y `--salida`.
 ## Comparativa por barriadas
 
 El informe por barriadas conserva los códigos completos de mesa y une las
-correspondencias verificadas en el plano municipal y la Fase 0. Incluye una
-hoja `Barriadas` con las 11 denominaciones exactas identificadas: las 10
-barriadas del plano y la pedanía de El Villar.
+correspondencias verificadas en el plano municipal y la Fase 0. Las nueve
+barriadas con mesas asignadas contienen las 66 mesas una sola vez. Incluye
+Ciudad Jardín y El Villar como referencias sin mesa propia dentro de las mesas
+02-008-U y 04-010-U.
 
 ```powershell
 python .\src\elecciones_puertollano\comparativa_por_barrios.py
@@ -144,8 +145,8 @@ participación, abstención, resultados por candidatura, comparativas por
 distrito y mesa, volatilidad, cambios de cuota, clasificación y distribución
 de todos los votos por los 21 colegios. También incluye una comparación
 Municipales 2023 / Generales 2026 mediante dos anillos por colegio y una
-comparativa de las mesas asociadas a Ciudad Jardín, Cañamares y El Villar. Se
-ejecuta desde la raíz con:
+comparativa de las nueve barriadas con mesas asignadas. Se ejecuta desde la
+raíz con:
 
 ```powershell
 python .\src\elecciones_puertollano\gráficos.py

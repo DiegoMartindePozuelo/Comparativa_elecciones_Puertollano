@@ -14,13 +14,13 @@ if __package__:
     from .clasificación_por_mesas import _classify_mesas
     from .comparativa_colegios import _aggregate_colleges
     from .comparativa_mesas import ELECTIONS, MesaResult, _ratio, _read_election
-    from .comparativa_por_barrios import BARRIADAS, _aggregate_barrios
+    from .comparativa_por_barrios import PRIMARY_BARRIADAS, _aggregate_barrios
     from .indice_volatilidad import _analyze_mesa, _load_results
 else:
     from clasificación_por_mesas import _classify_mesas
     from comparativa_colegios import _aggregate_colleges
     from comparativa_mesas import ELECTIONS, MesaResult, _ratio, _read_election
-    from comparativa_por_barrios import BARRIADAS, _aggregate_barrios
+    from comparativa_por_barrios import PRIMARY_BARRIADAS, _aggregate_barrios
     from indice_volatilidad import _analyze_mesa, _load_results
 
 ELECTION_ORDER = ("municipales_2023", "generales_2023", "generales_2026")
@@ -636,11 +636,6 @@ def _plot_neighborhood_mesa_comparison(
     output_dir: Path,
     pdf: PdfPages,
 ) -> None:
-    barrio_codes = (
-        "Ciudad Jardín",
-        "Cañamares",
-        "El Villar",
-    )
     party_colors = {
         "PSOE": "#D62728",
         "PP": "#1F77B4",
@@ -648,18 +643,19 @@ def _plot_neighborhood_mesa_comparison(
     }
     barrio_details = {
         entry.name: entry
-        for entry in BARRIADAS
+        for entry in PRIMARY_BARRIADAS
     }
     records = {
         key: _aggregate_barrios(results)
         for key, results in elections.items()
     }
 
-    figure, axes = plt.subplots(1, 3, figsize=(16, 6))
+    barrio_names = [entry.name for entry in PRIMARY_BARRIADAS]
+    figure, axes = plt.subplots(3, 3, figsize=(16, 13))
     election_keys = ELECTION_ORDER
     positions = list(range(len(election_keys)))
 
-    for axis, barrio_name in zip(axes, barrio_codes):
+    for axis, barrio_name in zip(axes.flat, barrio_names):
         entry = barrio_details[barrio_name]
         mesa_codes = ", ".join(entry.mesa_codes)
         for party_index, party in enumerate(("PSOE", "PP", "VOX")):
@@ -689,14 +685,21 @@ def _plot_neighborhood_mesa_comparison(
         axis.set_xticks(positions, [ELECTION_LABELS[key] for key in election_keys])
         axis.set_ylim(0, 0.58)
         axis.yaxis.set_major_formatter(PercentFormatter(1))
-        axis.set_title(f"{barrio_name}\nMesa {mesa_codes}", fontsize=11)
+        mesa_count = len(entry.mesa_codes)
+        axis.set_title(
+            f"{barrio_name}\n{mesa_count} mesas",
+            fontsize=11,
+        )
         axis.set_ylabel("Cuota sobre votos válidos")
         axis.grid(axis="y", linestyle=":", alpha=0.35)
         axis.legend(loc="upper right")
 
+    for axis in axes.flat[len(barrio_names):]:
+        axis.axis("off")
+
     figure.suptitle(
-        "Cuota PSOE, PP y VOX en las mesas asociadas a barriadas verificadas",
-        fontsize=15,
+        "Cuota PSOE, PP y VOX por las nueve barriadas con mesas asignadas",
+        fontsize=16,
     )
     figure.text(
         0.5,
