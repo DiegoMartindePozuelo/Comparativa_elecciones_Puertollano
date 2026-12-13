@@ -31,6 +31,22 @@ python .\src\elecciones_puertollano\comparativa_distritos.py
 El resultado se guarda en `comparativa_distritos.xlsx`; también admite las
 opciones `--datos` y `--salida`.
 
+## Comparativa por colegios electorales completos
+
+El informe por colegios agrupa todas las mesas de cada lugar electoral y
+contiene los totales de censo, participación, votos válidos y candidaturas,
+además del detalle de sus mesas y los cambios entre Generales 2023 y 2026.
+Las denominaciones que cambian entre libros se normalizan para mantener la
+misma clave de colegio. También incorpora el domicilio, nombre oficial y
+secciones de cada uno de los 21 locales.
+
+```powershell
+python .\src\elecciones_puertollano\comparativa_colegios.py
+```
+
+El resultado se guarda en `comparativa_colegios.xlsx`; también admite las
+opciones `--datos` y `--salida`.
+
 ## Comparativa de participación y abstención por mesa
 
 El informe incluye, por mesa, porcentajes y recuentos de participación y
@@ -109,9 +125,11 @@ opciones `--datos` y `--salida`.
 
 ## Gráficos de los estudios
 
-`gráficos.py` genera nueve gráficos en PNG y un PDF multipágina que reúnen
+`gráficos.py` genera once gráficos en PNG y un PDF multipágina que reúnen
 participación, abstención, resultados por candidatura, comparativas por
-distrito y mesa, volatilidad, cambios de cuota y clasificación. Se ejecuta
+distrito y mesa, volatilidad, cambios de cuota, clasificación y distribución
+de todos los votos por los 21 colegios. También incluye una comparación
+Municipales 2023 / Generales 2026 mediante dos anillos por colegio. Se ejecuta
 desde la raíz con:
 
 ```powershell

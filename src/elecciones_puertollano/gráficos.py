@@ -12,10 +12,12 @@ from matplotlib.ticker import PercentFormatter
 
 if __package__:
     from .clasificación_por_mesas import _classify_mesas
+    from .comparativa_colegios import _aggregate_colleges
     from .comparativa_mesas import ELECTIONS, MesaResult, _ratio, _read_election
     from .indice_volatilidad import _analyze_mesa, _load_results
 else:
     from clasificación_por_mesas import _classify_mesas
+    from comparativa_colegios import _aggregate_colleges
     from comparativa_mesas import ELECTIONS, MesaResult, _ratio, _read_election
     from indice_volatilidad import _analyze_mesa, _load_results
 
@@ -438,6 +440,299 @@ def _plot_citywide_party_change(
     _save_figure(figure, "08_cambio_global_por_candidatura.png", output_dir, pdf)
 
 
+def _plot_college_election_donuts(
+    elections: dict[str, list[MesaResult]],
+    output_dir: Path,
+    pdf: PdfPages,
+) -> None:
+    municipal = _aggregate_colleges(elections["municipales_2023"])
+    general = _aggregate_colleges(elections["generales_2026"])
+    ordered = sorted(
+        general.values(),
+        key=lambda college: college.official_name,
+    )
+
+    palette = (
+        "#4C78A8",
+        "#E45756",
+        "#72B7B2",
+        "#F58518",
+        "#54A24B",
+        "#B279A2",
+        "#FF9DA6",
+        "#9D755D",
+        "#BAB0AC",
+        "#17BECF",
+        "#BCBD22",
+        "#8C564B",
+    )
+    categories = sorted(
+        {
+            party
+            for college in [*municipal.values(), *general.values()]
+            for party in college.parties
+        }
+        | {"En blanco", "Nulos"},
+    )
+    fixed_colors = {
+        "PP": "#1F77B4",
+        "PSOE": "#D62728",
+        "VOX": "#2CA02C",
+        "FO": "#9467BD",
+        "POD": "#17BECF",
+        "PODEMOS": "#17BECF",
+        "FA": "#8C564B",
+        "I.U.": "#8C564B",
+        "ÍBER": "#BCBD22",
+        "En blanco": "#D3D3D3",
+        "Nulos": "#7F7F7F",
+    }
+    colors = {
+        category: fixed_colors.get(
+            category,
+            palette[index % len(palette)],
+        )
+        for index, category in enumerate(categories)
+    }
+
+    figure, axes = plt.subplots(5, 5, figsize=(20, 18))
+    for axis, college in zip(axes.flat, ordered):
+        municipal_college = municipal[college.canonical_name]
+
+        for values, width, radius, title, label in (
+            (
+                general[college.canonical_name],
+                0.28,
+                1.0,
+                "Generales 2026",
+                "2026",
+            ),
+            (
+                municipal_college,
+                0.28,
+                0.68,
+                "Municipales 2023",
+                "2023",
+            ),
+        ):
+            wedge_values = []
+            wedge_labels = []
+            for category in categories:
+                if category == "En blanco":
+                    votes = values.blank_votes
+                elif category == "Nulos":
+                    votes = values.null_votes
+                else:
+                    votes = values.parties.get(category, 0)
+                if votes:
+                    wedge_values.append(votes)
+                    wedge_labels.append(category)
+
+            if wedge_values:
+                axis.pie(
+                    wedge_values,
+                    radius=radius,
+                    startangle=90,
+                    counterclock=False,
+                    colors=[colors[category] for category in wedge_labels],
+                    wedgeprops={
+                        "width": width,
+                        "edgecolor": "white",
+                        "linewidth": 0.7,
+                    },
+                )
+        axis.text(
+            0,
+            -0.03,
+            "2023",
+            ha="center",
+            va="center",
+            fontsize=9,
+            fontweight="bold",
+        )
+        axis.text(
+            0,
+            0.25,
+            "2026",
+            ha="center",
+            va="bottom",
+            fontsize=9,
+            fontweight="bold",
+        )
+        axis.set_title(college.official_name, fontsize=10, pad=5)
+        axis.set_aspect("equal")
+
+    for axis in axes.flat[len(ordered):]:
+        axis.axis("off")
+
+    legend_handles = [
+        plt.Line2D(
+            [0],
+            [0],
+            marker="s",
+            linestyle="",
+            markersize=8,
+            markerfacecolor=colors[category],
+            markeredgecolor="none",
+            label=category,
+        )
+        for category in categories
+    ]
+    legend_handles.insert(
+        0,
+        plt.Line2D(
+            [0],
+            [0],
+            color="white",
+            marker="",
+            linestyle="",
+            label="Anillo exterior: Generales 2026",
+        ),
+    )
+    legend_handles.insert(
+        1,
+        plt.Line2D(
+            [0],
+            [0],
+            color="white",
+            marker="",
+            linestyle="",
+            label="Anillo interior: Municipales 2023",
+        ),
+    )
+    figure.legend(
+        handles=legend_handles,
+        title="Candidaturas y tipos de voto",
+        ncols=5,
+        loc="lower center",
+        bbox_to_anchor=(0.5, -0.02),
+        frameon=False,
+    )
+    figure.suptitle(
+        "Comparativa por colegio: Municipales 2023 y Generales 2026",
+        fontsize=17,
+        y=0.995,
+    )
+    figure.text(
+        0.5,
+        0.055,
+        "Cada anillo representa el 100 % de los votos emitidos en ese colegio y elección.",
+        ha="center",
+        fontsize=9,
+    )
+    figure.subplots_adjust(top=0.94, bottom=0.12, hspace=0.38, wspace=0.12)
+    _save_figure(
+        figure,
+        "11_comparativa_donuts_colegios_2023_2026.png",
+        output_dir,
+        pdf,
+    )
+
+
+def _plot_college_votes(
+    elections: dict[str, list[MesaResult]],
+    output_dir: Path,
+    pdf: PdfPages,
+) -> None:
+    colleges = _aggregate_colleges(elections["generales_2026"])
+    parties = sorted(
+        {
+            party
+            for college in colleges.values()
+            for party in college.parties
+        },
+        key=lambda party: (
+            -sum(college.parties.get(party, 0) for college in colleges.values()),
+            party,
+        ),
+    )
+    categories = [*parties, "En blanco", "Nulos"]
+    colors = {
+        "PP": "#1F77B4",
+        "PSOE": "#D62728",
+        "VOX": "#2CA02C",
+        "FO": "#9467BD",
+        "POD": "#17BECF",
+        "FA": "#8C564B",
+        "En blanco": "#D3D3D3",
+        "Nulos": "#7F7F7F",
+    }
+
+    ordered = sorted(
+        colleges.values(),
+        key=lambda college: college.official_name,
+    )
+    positions = list(range(len(ordered)))
+    figure, axis = plt.subplots(figsize=(13, 11))
+    left = [0.0] * len(ordered)
+
+    for category in categories:
+        shares: list[float] = []
+        for college in ordered:
+            if category == "En blanco":
+                votes = college.blank_votes
+            elif category == "Nulos":
+                votes = college.null_votes
+            else:
+                votes = college.parties.get(category, 0)
+            shares.append(votes / college.voters if college.voters else 0.0)
+
+        bars = axis.barh(
+            positions,
+            shares,
+            left=left,
+            height=0.72,
+            label=category,
+            color=colors.get(category, "#000000"),
+        )
+        for bar, share in zip(bars, shares):
+            if share >= 0.05:
+                axis.text(
+                    bar.get_x() + bar.get_width() / 2,
+                    bar.get_y() + bar.get_height() / 2,
+                    f"{share:.1%}",
+                    ha="center",
+                    va="center",
+                    fontsize=7,
+                    color="white" if category not in {"En blanco"} else "black",
+                )
+        left = [
+            current + share
+            for current, share in zip(left, shares)
+        ]
+
+    axis.set_yticks(
+        positions,
+        [college.official_name for college in ordered],
+    )
+    axis.invert_yaxis()
+    axis.set_xlim(0, 1)
+    axis.xaxis.set_major_formatter(PercentFormatter(1))
+    axis.set_xlabel("Porcentaje de votos emitidos")
+    axis.set_title("Distribución de todos los votos por colegio electoral - Generales 2026")
+    axis.grid(axis="x", linestyle=":", alpha=0.35)
+    axis.legend(
+        title="Candidatura / tipo de voto",
+        ncols=9,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.08),
+    )
+    figure.subplots_adjust(bottom=0.16)
+    figure.text(
+        0.5,
+        0.005,
+        "Porcentaje sobre el total de votantes. Incluye candidaturas, votos en blanco y votos nulos.",
+        ha="center",
+        fontsize=9,
+    )
+    _save_figure(
+        figure,
+        "10_votos_por_colegio_generales_2026.png",
+        output_dir,
+        pdf,
+    )
+
+
 def _plot_classification(
     data_dir: Path,
     output_dir: Path,
@@ -504,6 +799,8 @@ def generate_charts(data_dir: Path, output_dir: Path) -> Path:
         _plot_party_changes_by_mesa(elections, output_dir, pdf)
         _plot_citywide_party_change(elections, output_dir, pdf)
         _plot_classification(data_dir, output_dir, pdf)
+        _plot_college_votes(elections, output_dir, pdf)
+        _plot_college_election_donuts(elections, output_dir, pdf)
     return pdf_path
 
 

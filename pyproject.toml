@@ -16,6 +16,7 @@ dependencies = [
 elecciones-puertollano = "elecciones_puertollano:main"
 comparativa-mesas = "elecciones_puertollano.comparativa_mesas:main"
 comparativa-distritos = "elecciones_puertollano.comparativa_distritos:main"
+comparativa-colegios = "elecciones_puertollano.comparativa_colegios:main"
 comparativa-abstencion-participacion = "elecciones_puertollano.comparativa_abstención_y_paritcipación:main"
 indice-volatilidad = "elecciones_puertollano.indice_volatilidad:main"
 clasificacion-por-mesas = "elecciones_puertollano.clasificación_por_mesas:main"
