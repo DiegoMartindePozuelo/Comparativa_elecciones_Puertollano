@@ -139,12 +139,13 @@ opciones `--datos` y `--salida`.
 
 ## Gráficos de los estudios
 
-`gráficos.py` genera once gráficos en PNG y un PDF multipágina que reúnen
+`gráficos.py` genera doce gráficos en PNG y un PDF multipágina que reúnen
 participación, abstención, resultados por candidatura, comparativas por
 distrito y mesa, volatilidad, cambios de cuota, clasificación y distribución
 de todos los votos por los 21 colegios. También incluye una comparación
-Municipales 2023 / Generales 2026 mediante dos anillos por colegio. Se ejecuta
-desde la raíz con:
+Municipales 2023 / Generales 2026 mediante dos anillos por colegio y una
+comparativa de las mesas asociadas a Ciudad Jardín, Cañamares y El Villar. Se
+ejecuta desde la raíz con:
 
 ```powershell
 python .\src\elecciones_puertollano\gráficos.py

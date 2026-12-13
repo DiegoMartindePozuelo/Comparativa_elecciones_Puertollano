@@ -14,11 +14,13 @@ if __package__:
     from .clasificación_por_mesas import _classify_mesas
     from .comparativa_colegios import _aggregate_colleges
     from .comparativa_mesas import ELECTIONS, MesaResult, _ratio, _read_election
+    from .comparativa_por_barrios import BARRIADAS, _aggregate_barrios
     from .indice_volatilidad import _analyze_mesa, _load_results
 else:
     from clasificación_por_mesas import _classify_mesas
     from comparativa_colegios import _aggregate_colleges
     from comparativa_mesas import ELECTIONS, MesaResult, _ratio, _read_election
+    from comparativa_por_barrios import BARRIADAS, _aggregate_barrios
     from indice_volatilidad import _analyze_mesa, _load_results
 
 ELECTION_ORDER = ("municipales_2023", "generales_2023", "generales_2026")
@@ -629,6 +631,89 @@ def _plot_college_election_donuts(
     )
 
 
+def _plot_neighborhood_mesa_comparison(
+    elections: dict[str, list[MesaResult]],
+    output_dir: Path,
+    pdf: PdfPages,
+) -> None:
+    barrio_codes = (
+        "Ciudad Jardín",
+        "Cañamares",
+        "El Villar",
+    )
+    party_colors = {
+        "PSOE": "#D62728",
+        "PP": "#1F77B4",
+        "VOX": "#2CA02C",
+    }
+    barrio_details = {
+        entry.name: entry
+        for entry in BARRIADAS
+    }
+    records = {
+        key: _aggregate_barrios(results)
+        for key, results in elections.items()
+    }
+
+    figure, axes = plt.subplots(1, 3, figsize=(16, 6))
+    election_keys = ELECTION_ORDER
+    positions = list(range(len(election_keys)))
+
+    for axis, barrio_name in zip(axes, barrio_codes):
+        entry = barrio_details[barrio_name]
+        mesa_codes = ", ".join(entry.mesa_codes)
+        for party_index, party in enumerate(("PSOE", "PP", "VOX")):
+            shares = []
+            for election_key in election_keys:
+                result = records[election_key][barrio_name]
+                if result.valid_votes:
+                    share = result.parties.get(party, 0) / result.valid_votes
+                else:
+                    share = 0.0
+                shares.append(share)
+            offset = (party_index - 1) * 0.24
+            bars = axis.bar(
+                [position + offset for position in positions],
+                shares,
+                width=0.22,
+                label=party,
+                color=party_colors[party],
+            )
+            axis.bar_label(
+                bars,
+                labels=[f"{share:.1%}" for share in shares],
+                padding=3,
+                fontsize=8,
+            )
+
+        axis.set_xticks(positions, [ELECTION_LABELS[key] for key in election_keys])
+        axis.set_ylim(0, 0.58)
+        axis.yaxis.set_major_formatter(PercentFormatter(1))
+        axis.set_title(f"{barrio_name}\nMesa {mesa_codes}", fontsize=11)
+        axis.set_ylabel("Cuota sobre votos válidos")
+        axis.grid(axis="y", linestyle=":", alpha=0.35)
+        axis.legend(loc="upper right")
+
+    figure.suptitle(
+        "Cuota PSOE, PP y VOX en las mesas asociadas a barriadas verificadas",
+        fontsize=15,
+    )
+    figure.text(
+        0.5,
+        0.01,
+        "Estas mesas son compartidas: los resultados agregados no atribuyen votos individuales a los residentes de la barriada.",
+        ha="center",
+        fontsize=9,
+    )
+    figure.subplots_adjust(bottom=0.18)
+    _save_figure(
+        figure,
+        "12_comparativa_por_barriadas.png",
+        output_dir,
+        pdf,
+    )
+
+
 def _plot_college_votes(
     elections: dict[str, list[MesaResult]],
     output_dir: Path,
@@ -801,6 +886,7 @@ def generate_charts(data_dir: Path, output_dir: Path) -> Path:
         _plot_classification(data_dir, output_dir, pdf)
         _plot_college_votes(elections, output_dir, pdf)
         _plot_college_election_donuts(elections, output_dir, pdf)
+        _plot_neighborhood_mesa_comparison(elections, output_dir, pdf)
     return pdf_path
 
 
