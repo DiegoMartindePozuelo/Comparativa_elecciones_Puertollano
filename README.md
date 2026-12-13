@@ -47,6 +47,20 @@ python .\src\elecciones_puertollano\comparativa_colegios.py
 El resultado se guarda en `comparativa_colegios.xlsx`; también admite las
 opciones `--datos` y `--salida`.
 
+## Comparativa por barriadas
+
+El informe por barriadas conserva los códigos completos de mesa y une las
+correspondencias verificadas en el plano municipal y la Fase 0. Incluye una
+hoja `Barriadas` con las 11 denominaciones exactas identificadas: las 10
+barriadas del plano y la pedanía de El Villar.
+
+```powershell
+python .\src\elecciones_puertollano\comparativa_por_barrios.py
+```
+
+El resultado se guarda en `comparativa_por_barrios.xlsx`; admite las opciones
+`--datos` y `--salida`.
+
 ## Comparativa de participación y abstención por mesa
 
 El informe incluye, por mesa, porcentajes y recuentos de participación y
