@@ -10,6 +10,7 @@ requires-python = ">=3.15"
 dependencies = [
     "openpyxl>=3.1",
     "matplotlib>=3.8",
+    "pandas>=2.2",
 ]
 
 [project.scripts]
@@ -24,6 +25,8 @@ clasificacion-por-mesas = "elecciones_puertollano.clasificación_por_mesas:main"
 ranking-cambios = "elecciones_puertollano.ranking_cambios:main"
 comparativa-partidos-politicos = "elecciones_puertollano.comparativa_partidos_politicos:main"
 graficos = "elecciones_puertollano.gráficos:main"
+auditoria-excel = "elecciones_puertollano.auditoria_excel:main"
+comparar-hojas-excel = "elecciones_puertollano.comparar_hojas_excel:main"
 # La mesa con mayor índice es 02-009-B: 17,20 %. El informe también desglosa los cambios de cuota por candidatura y la variación de participación. Compara Generales 2023 con Generales 2026; no mezcla las municipales, que son otro tipo de elección. El índice mide cambios agregados por mesa, no permite identificar cambios de voto individuales.'''
 
 [build-system]

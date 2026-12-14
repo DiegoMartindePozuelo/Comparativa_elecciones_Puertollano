@@ -20,4 +20,47 @@ env/
 .DS_Store
 Thumbs.db
 ~$*
+.~lock.*
 *.log
+*.tmp
+*.temp
+*~
+*.swp
+*.swo
+*.orig
+*.rej
+
+# Backups and superseded revisions
+*.bak
+*.backup
+*.old
+*.save
+*-copia
+*-copia.*
+*- copia
+*- copia.*
+*_copia
+*_copia.*
+* - copia
+* - copia.*
+*_antiguo
+*_antiguo.*
+*-antiguo
+*-antiguo.*
+*_superado
+*_superado.*
+*-superado
+*-superado.*
+*_borrador
+*_borrador.*
+*-borrador
+*-borrador.*
+backup/
+backups/
+tmp/
+temp/
+antiguos/
+obsoletos/
+borradores/
+versiones-anteriores/
+versiones_anteriores/
